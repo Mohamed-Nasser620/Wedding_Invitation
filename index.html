@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#F8EFE8" />
+  <title>Mohamed &amp; Hana — Wedding Invitation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Pinyon+Script&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="page.css" />
+</head>
+<body>
+  <main class="stage" id="stage" tabindex="-1">
+    <div class="scene" id="scene">
+      <!-- Inside of the envelope -->
+      <div class="env-back" aria-hidden="true">
+        <div class="env-back__shade"></div>
+      </div>
+
+      <!-- The invitation card (sits inside the envelope until opened) -->
+      <article class="card" id="card" aria-label="Wedding invitation">
+        <div class="card__paper"></div>
+        <img class="card__orn card__orn--tl" src="assets/cluster.webp" alt="" aria-hidden="true" decoding="async" />
+        <img class="card__orn card__orn--br" src="assets/cluster.webp" alt="" aria-hidden="true" decoding="async" />
+        <div class="card__frame" aria-hidden="true"></div>
+
+        <div class="card__content">
+          <svg class="card__sprig" data-reveal viewBox="0 0 40 48" aria-hidden="true">
+            <g fill="none" stroke="#C9A66B" stroke-width="1.1" stroke-linecap="round">
+              <path d="M14 46 C 16 34, 20 20, 30 4" />
+              <path d="M18 32 C 10 30, 6 24, 6 18 C 12 20, 16 25, 18 32 Z" />
+              <path d="M21 24 C 28 24, 34 20, 36 14 C 29 14, 24 18, 21 24 Z" />
+              <path d="M24 16 C 19 13, 18 8, 19 3 C 23 6, 25 11, 24 16 Z" />
+              <path d="M16 40 C 22 40, 28 36, 30 31 C 24 31, 19 35, 16 40 Z" />
+            </g>
+          </svg>
+          <p class="card__eyebrow" data-reveal>Together with their families</p>
+          <h1 class="card__names">
+            <span class="card__name" data-reveal>Mohamed</span>
+            <span class="card__and" data-reveal><i></i>and<i></i></span>
+            <span class="card__name" data-reveal>Hana</span>
+          </h1>
+          <p class="card__line" data-reveal>Invite you to celebrate<br />the beginning of their journey together</p>
+          <span class="card__divider" data-reveal aria-hidden="true"></span>
+          <p class="card__save" data-reveal><span data-text="weekday">Friday</span>, <span data-text="dateLong">1 January 2027</span></p>
+          <p class="card__soon" data-reveal><span data-text="time">5:00 PM</span> · <span data-text="venue">Plein Air</span></p>
+        </div>
+        <div class="card__scroll" aria-hidden="true"><span>Scroll</span><i></i></div>
+      </article>
+
+      <!-- Envelope front pocket -->
+      <div class="env-pocket" aria-hidden="true">
+        <svg class="env-pocket__shadow" viewBox="0 -1.6 100 52" preserveAspectRatio="none">
+          <polygon points="0,-1.5 50,48.5 100,-1.5 100,0 50,50 0,0" fill="rgba(90,65,45,0.03)" />
+          <polygon points="0,-1.0 50,49.0 100,-1.0 100,0 50,50 0,0" fill="rgba(90,65,45,0.035)" />
+          <polygon points="0,-0.6 50,49.4 100,-0.6 100,0 50,50 0,0" fill="rgba(90,65,45,0.04)" />
+          <polygon points="0,-0.28 50,49.72 100,-0.28 100,0 50,50 0,0" fill="rgba(90,65,45,0.05)" />
+        </svg>
+        <div class="env-pocket__paper">
+          <svg class="env-pocket__seams" viewBox="0 0 100 100" preserveAspectRatio="none">
+            <polygon points="0,100 50,58 100,100" class="seam-fill" />
+            <polyline points="0,100.4 50,58.4 100,100.4" class="seam-light" />
+            <polyline points="0,100 50,58 100,100" class="seam-dark" />
+            <polyline points="0,0 50,50 100,0" class="seam-mouth" />
+          </svg>
+          <img class="env-orn env-orn--br" src="assets/cluster.webp" alt="" aria-hidden="true" decoding="async" />
+          <img class="env-orn env-orn--bl" src="assets/cluster.webp" alt="" aria-hidden="true" decoding="async" />
+        </div>
+        <p class="env-names"><span>Mohamed</span><span>Hana</span></p>
+      </div>
+
+      <!-- Shadow the closed flap casts on the pocket -->
+      <div class="env-flap-shadow" aria-hidden="true">
+        <svg viewBox="0 0 100 100" preserveAspectRatio="none">
+            <polygon points="0,3.4 100,3.4 50,105.44" fill="rgba(80,60,45,0.035)" />
+            <polygon points="0,2.4 100,2.4 50,103.84" fill="rgba(80,60,45,0.04)" />
+            <polygon points="0,1.5 100,1.5 50,102.4" fill="rgba(80,60,45,0.045)" />
+            <polygon points="0,0.7 100,0.7 50,101.12" fill="rgba(80,60,45,0.05)" />
+        </svg>
+      </div>
+
+      <!-- Envelope flap: two hinged segments so the paper can curl as it lifts -->
+      <div class="env-flap" aria-hidden="true">
+        <div class="flap-seg flap-seg--top">
+          <div class="flap-face flap-face--front">
+            <div class="flap-face__paper">
+              <img class="env-orn env-orn--tl" src="assets/cluster-art.webp" alt="" aria-hidden="true" decoding="async" />
+              <svg class="flap-face__lines" viewBox="0 0 100 100" preserveAspectRatio="none">
+                <path d="M0 0 L25 100 M100 0 L75 100" class="flap-edge" />
+                <path d="M6 0 L31 100 M94 0 L69 100" class="flap-gold" />
+              </svg>
+              <div class="flap-face__light"></div>
+              <div class="flap-face__shade"></div>
+            </div>
+          </div>
+          <div class="flap-face flap-face--back">
+            <div class="flap-face__paper"></div>
+          </div>
+        </div>
+        <div class="flap-seg flap-seg--tip">
+          <div class="flap-face flap-face--front">
+            <div class="flap-face__paper">
+              <svg class="flap-face__lines" viewBox="0 0 100 100" preserveAspectRatio="none">
+                <path d="M0 0 L50 100 L100 0" class="flap-edge" />
+                <path d="M12 0 L50 76 L88 0" class="flap-gold" />
+              </svg>
+              <div class="flap-face__light"></div>
+              <div class="flap-face__shade"></div>
+            </div>
+          </div>
+          <div class="flap-face flap-face--back">
+            <div class="flap-face__paper"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Ribbon band across the envelope -->
+      <div class="ribbon" aria-hidden="true">
+        <div class="band band--top">
+          <canvas class="band__canvas"></canvas>
+        </div>
+        <div class="band band--bottom">
+          <canvas class="band__canvas"></canvas>
+        </div>
+      </div>
+
+      <!-- Bow (fiocchetto): rendered in 3D on canvas by ribbon.js -->
+      <div class="bow" aria-hidden="true">
+        <canvas class="bow__shadow"></canvas>
+        <canvas class="bow__canvas"></canvas>
+      </div>
+
+      <p class="env-hint" aria-hidden="true">Tap to open</p>
+
+      <!-- Soft moving glare that follows the tilt -->
+      <div class="scene__glare" aria-hidden="true"></div>
+    </div>
+
+    <!-- Tap target for the closed envelope -->
+    <button class="env-hit" id="openBtn" type="button" aria-label="Open the invitation"></button>
+
+    <!-- ================================================================ -->
+    <!-- Invitation body (scrolls in below the opened card)               -->
+    <!-- ================================================================ -->
+    <div class="page" id="page" inert>
+
+      <!-- Quran -->
+      <section class="sec sec--verse">
+        <div class="arch" data-fx>
+          <img class="arch__orn arch__orn--l" src="assets/cluster-art.webp" alt="" aria-hidden="true" decoding="async" />
+          <img class="arch__orn arch__orn--r" src="assets/cluster-art.webp" alt="" aria-hidden="true" decoding="async" />
+          <p class="basmala" lang="ar" dir="rtl" data-fx style="--d:150ms">بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</p>
+          <span class="orn-rule" data-fx style="--d:250ms" aria-hidden="true"></span>
+          <p class="verse" lang="ar" dir="rtl" data-fx style="--d:350ms">وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً ۚ إِنَّ فِي ذَٰلِكَ لَآيَاتٍ لِّقَوْمٍ يَتَفَكَّرُونَ</p>
+          <p class="verse__ref" lang="ar" dir="rtl" data-fx style="--d:450ms">سورة الروم · الآية ٢١</p>
+        </div>
+      </section>
+
+      <!-- Monogram + promise -->
+      <section class="sec sec--story">
+        <div class="monogram" data-fx>
+          <svg class="monogram__wreath" viewBox="0 0 200 200" aria-hidden="true">
+            <circle cx="100" cy="100" r="78" class="ring" />
+            <circle cx="100" cy="100" r="72" class="ring ring--thin" />
+            <g class="sprig">
+              <path d="M100 186 C 58 180, 28 150, 22 104" />
+              <path d="M38 156 c-10-2-16-9-17-17 9 1 15 7 17 17z" /><path d="M29 136 c-10 0-17-6-19-14 9 0 16 6 19 14z" />
+              <path d="M24 114 c-9-3-14-10-14-18 8 2 13 9 14 18z" /><path d="M54 172 c-10 1-18-4-21-12 9-1 17 4 21 12z" />
+              <path d="M74 182 c-9 3-18 0-22-7 9-2 17 1 22 7z" />
+            </g>
+            <g class="sprig" transform="translate(200 0) scale(-1 1)">
+              <path d="M100 186 C 58 180, 28 150, 22 104" />
+              <path d="M38 156 c-10-2-16-9-17-17 9 1 15 7 17 17z" /><path d="M29 136 c-10 0-17-6-19-14 9 0 16 6 19 14z" />
+              <path d="M24 114 c-9-3-14-10-14-18 8 2 13 9 14 18z" /><path d="M54 172 c-10 1-18-4-21-12 9-1 17 4 21 12z" />
+              <path d="M74 182 c-9 3-18 0-22-7 9-2 17 1 22 7z" />
+            </g>
+            <g class="berries"><circle cx="100" cy="186" r="3" /><circle cx="92" cy="190" r="1.8" /><circle cx="108" cy="190" r="1.8" /></g>
+          </svg>
+          <span class="monogram__l">M</span>
+          <span class="monogram__amp">&amp;</span>
+          <span class="monogram__r">H</span>
+        </div>
+        <p class="eyebrow" data-fx>Our promise</p>
+        <ul class="lines">
+          <li data-fx>We chose to share a lifetime,</li>
+          <li data-fx style="--d:160ms">to let kindness walk beside us,</li>
+          <li data-fx style="--d:320ms">and to begin our forever</li>
+          <li data-fx style="--d:480ms" class="lines__accent">surrounded by<br />the people we love</li>
+        </ul>
+      </section>
+
+      <!-- When & where -->
+      <section class="sec sec--details">
+        <p class="eyebrow" data-fx>The celebration</p>
+        <h2 class="title" data-fx style="--d:100ms">When &amp; Where</h2>
+        <span class="orn-rule" data-fx style="--d:200ms" aria-hidden="true"></span>
+
+        <div class="cards">
+          <article class="info" data-fx>
+            <span class="info__icon"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="8" y="11" width="32" height="29" rx="3" /><path d="M8 19h32M16 7v8M32 7v8" /><path d="M24 34.5c-4.6-3-7-5.4-7-8a3.6 3.6 0 0 1 7-1.2 3.6 3.6 0 0 1 7 1.2c0 2.6-2.4 5-7 8z" class="fill" /></svg></span>
+            <p class="info__label">Date</p>
+            <p class="info__main" data-text="weekday">Friday</p>
+            <p class="info__date" data-text="dateLong">1 January 2027</p>
+            <p class="info__sub">at <span data-text="time">5:00 PM</span></p>
+            <p class="info__mini">Add to calendar</p>
+            <div class="info__actions">
+              <a class="btn btn--ghost btn--sm" id="gcalLink" href="#" target="_blank" rel="noopener">Google</a>
+              <button class="btn btn--ghost btn--sm" id="icsBtn" type="button">Apple / Outlook</button>
+            </div>
+          </article>
+
+          <article class="info" data-fx style="--d:150ms">
+            <span class="info__icon"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 43s13-12.4 13-23a13 13 0 0 0-26 0c0 10.6 13 23 13 23z" /><circle cx="24" cy="20" r="5" class="fill" /></svg></span>
+            <p class="info__label">Venue</p>
+            <p class="info__main" data-text="venue">Plein Air</p>
+            <p class="info__sub">We would be honoured by your presence</p>
+            <a class="btn btn--solid" id="mapsLink" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.6 7-12a7 7 0 0 0-14 0c0 5.4 7 12 7 12z" /><circle cx="12" cy="9" r="2.4" /></svg><span>Open in Maps</span><span class="btn__shine" aria-hidden="true"></span></a>
+            <button class="link-btn" id="mapsCopy" type="button">Map won't open? Copy the location link</button>
+          </article>
+        </div>
+      </section>
+
+      <!-- Countdown -->
+      <section class="sec sec--count">
+        <p class="eyebrow" data-fx>Counting down to forever</p>
+        <h2 class="title" data-fx style="--d:100ms">The Big Day</h2>
+        <div class="count" id="countdown" data-fx style="--d:200ms">
+          <div class="count__cell"><span class="count__num" id="cdD">00</span><span class="count__unit">Days</span></div>
+          <div class="count__cell"><span class="count__num" id="cdH">00</span><span class="count__unit">Hours</span></div>
+          <div class="count__cell"><span class="count__num" id="cdM">00</span><span class="count__unit">Minutes</span></div>
+          <div class="count__cell"><span class="count__num" id="cdS">00</span><span class="count__unit">Seconds</span></div>
+        </div>
+        <p class="count__date" data-fx style="--d:300ms" data-text="dateShort">01 · 01 · 2027</p>
+      </section>
+
+      <!-- Photos -->
+      <section class="sec sec--photos">
+        <img class="sec__orn sec__orn--br" src="assets/cluster.webp" alt="" aria-hidden="true" decoding="async" />
+        <div class="lens" data-fx>
+          <span class="lens__ring" aria-hidden="true"></span>
+          <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M10 22a4 4 0 0 1 4-4h8l4-6h12l4 6h8a4 4 0 0 1 4 4v24a4 4 0 0 1-4 4H14a4 4 0 0 1-4-4z" /><circle cx="32" cy="33" r="10" /><circle cx="32" cy="33" r="5" class="fill" /><circle cx="47" cy="25" r="1.6" class="fill" /></svg>
+        </div>
+        <p class="eyebrow" data-fx>Share the moments</p>
+        <h2 class="title" data-fx style="--d:100ms">Capture the Love</h2>
+        <p class="lead" data-fx style="--d:200ms">Every smile you catch is a memory we will treasure. Please share your photos and videos from the day in our shared album.</p>
+        <a class="btn btn--solid" id="driveLink" href="#" target="_blank" rel="noopener" data-fx style="--d:300ms"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M5 15v4a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-4" /></svg><span>Upload your photos</span><span class="btn__shine" aria-hidden="true"></span></a>
+        <p class="note" data-fx style="--d:380ms">Opens our Google Drive folder</p>
+      </section>
+
+      <!-- RSVP -->
+      <section class="sec sec--rsvp" id="rsvp">
+        <p class="eyebrow" data-fx>Kindly respond</p>
+        <h2 class="title" data-fx style="--d:100ms">Will you join us?</h2>
+        <p class="lead" data-fx style="--d:200ms">Your presence would make our day complete.</p>
+        <div class="rsvp__buttons" data-fx style="--d:300ms">
+          <button class="btn btn--solid btn--lg rsvp__yes" id="rsvpYes" type="button"><span>Joyfully coming</span><span class="btn__shine" aria-hidden="true"></span></button>
+          <button class="btn btn--ghost rsvp__no" id="rsvpNo" type="button">Sadly, can't come</button>
+        </div>
+        <div class="rsvp__thanks" id="rsvpThanks" aria-live="polite">
+          <div>
+            <p class="rsvp__thanks-title">Yay! See you there</p>
+            <p class="rsvp__thanks-text">We can't wait to celebrate with you on <span data-text="dateLong">1 January 2027</span>.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Closing -->
+      <section class="sec sec--closing">
+        <span class="orn-rule" data-fx aria-hidden="true"></span>
+        <p class="eyebrow" data-fx style="--d:200ms">With love</p>
+        <p class="closing__names" data-fx style="--d:300ms">Mohamed<br /><span>&amp;</span> Hana</p>
+        <p class="foot" data-fx style="--d:400ms">Mohamed &amp; Hana · <span data-text="dateDots">01.01.2027</span></p>
+      </section>
+    </div>
+  </main>
+
+  <!-- Fixed layer above the page: falling petals, confetti and the music button -->
+  <div class="chrome" id="chrome">
+    <div class="petals" id="petals" aria-hidden="true"></div>
+    <canvas class="confetti" id="confetti" aria-hidden="true"></canvas>
+    <button class="music" id="musicBtn" type="button" aria-pressed="false" aria-label="Background music">
+      <span class="music__bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      <span class="music__label">Music</span>
+    </button>
+  </div>
+
+  <script src="ribbon.js"></script>
+  <script src="script.js"></script>
+  <script src="page.js"></script>
+</body>
+</html>

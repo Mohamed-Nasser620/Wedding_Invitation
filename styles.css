@@ -1,0 +1,762 @@
+:root {
+  --sage-deep: #849380;
+  --sage: #B3C8B9;
+  --terracotta: #DDA17F;
+  --apricot: #E6B084;
+  --peach: #EDCCA3;
+  --paper: #F8EFE8;
+  --paper-2: #F2E8DF;
+  --gold: #C9A66B;
+  --ink: #5F6E5C;
+  --ink-soft: #7C8878;
+
+  --font-script: "Pinyon Script", "Snell Roundhand", cursive;
+  --font-arabic: "Amiri Quran", "Amiri", "Traditional Arabic", serif;
+  --stage-w: min(100vw, 52dvh, 520px);
+  --font-serif: "Cormorant Garamond", "Times New Roman", serif;
+
+  /* Fine paper grain (pre-rendered tile; live SVG filters were too slow on phones) */
+  --tex-grain: url("assets/grain.webp");
+  /* Soft embossed, handmade-paper relief (pre-rendered tile) */
+  --tex-emboss: url("assets/emboss.webp");
+  /* Tone-on-tone floral pattern for the envelope paper */
+  --tex-floral: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><defs><path id='p' d='M0 -2 C -5 -8, -4 -15, 0 -17 C 4 -15, 5 -8, 0 -2 Z'/><g id='f'><use href='%23p'/><use href='%23p' transform='rotate(72)'/><use href='%23p' transform='rotate(144)'/><use href='%23p' transform='rotate(216)'/><use href='%23p' transform='rotate(288)'/><circle r='2'/></g><path id='l' d='M0 0 C 4 -4, 11 -4, 15 0 C 11 4, 4 4, 0 0 Z'/></defs><g fill='none' stroke-width='1' stroke-linecap='round'><g stroke='%237E9179' stroke-opacity='.3'><path d='M40 42 C 46 56, 54 66, 68 72'/><path d='M118 112 C 110 124, 100 132, 86 136'/><use href='%23l' transform='translate(50 58) rotate(30)'/><use href='%23l' transform='translate(58 66) rotate(-20)'/><use href='%23l' transform='translate(104 128) rotate(160)'/><use href='%23l' transform='translate(96 132) rotate(210)'/><use href='%23l' transform='translate(12 118) rotate(-40) scale(.8)'/><use href='%23l' transform='translate(132 24) rotate(120) scale(.8)'/></g><g stroke='%23D08F6A' stroke-opacity='.34'><use href='%23f' transform='translate(40 42)'/><use href='%23f' transform='translate(118 112) rotate(20) scale(.78)'/><use href='%23f' transform='translate(140 52) rotate(10) scale(.42)'/><use href='%23f' transform='translate(22 138) rotate(40) scale(.42)'/></g><g fill='%23D08F6A' fill-opacity='.34'><circle cx='88' cy='22' r='1.2'/><circle cx='76' cy='96' r='1'/><circle cx='150' cy='150' r='1.2'/><circle cx='8' cy='70' r='1'/></g></g></svg>");
+  --tex-floral-flap: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><defs><path id='p' d='M0 -2 C -5 -8, -4 -15, 0 -17 C 4 -15, 5 -8, 0 -2 Z'/><g id='f'><use href='%23p'/><use href='%23p' transform='rotate(72)'/><use href='%23p' transform='rotate(144)'/><use href='%23p' transform='rotate(216)'/><use href='%23p' transform='rotate(288)'/><circle r='2'/></g><path id='l' d='M0 0 C 4 -4, 11 -4, 15 0 C 11 4, 4 4, 0 0 Z'/></defs><g fill='none' stroke-width='1' stroke-linecap='round'><g stroke='%23FFFFFF' stroke-opacity='.38'><path d='M40 42 C 46 56, 54 66, 68 72'/><path d='M118 112 C 110 124, 100 132, 86 136'/><use href='%23l' transform='translate(50 58) rotate(30)'/><use href='%23l' transform='translate(58 66) rotate(-20)'/><use href='%23l' transform='translate(104 128) rotate(160)'/><use href='%23l' transform='translate(96 132) rotate(210)'/><use href='%23l' transform='translate(12 118) rotate(-40) scale(.8)'/><use href='%23l' transform='translate(132 24) rotate(120) scale(.8)'/></g><g stroke='%23FFFFFF' stroke-opacity='.5'><use href='%23f' transform='translate(40 42)'/><use href='%23f' transform='translate(118 112) rotate(20) scale(.78)'/><use href='%23f' transform='translate(140 52) rotate(10) scale(.42)'/><use href='%23f' transform='translate(22 138) rotate(40) scale(.42)'/></g><g fill='%23FFFFFF' fill-opacity='.5'><circle cx='88' cy='22' r='1.2'/><circle cx='76' cy='96' r='1'/><circle cx='150' cy='150' r='1.2'/><circle cx='8' cy='70' r='1'/></g></g></svg>");
+  /* Envelope liner: tiny sage sprigs */
+  --tex-liner: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='56' height='56'><g fill='none' stroke='%23849380' stroke-width='.9' stroke-linecap='round' opacity='.45'><path d='M14 22 C 16 16, 20 12, 26 10'/><path d='M18 16 C 15 13, 15 10, 16 8'/><path d='M21 13 C 24 13, 26 11, 27 9'/><path d='M42 50 C 44 44, 48 40, 54 38'/><path d='M46 44 C 43 41, 43 38, 44 36'/><path d='M49 41 C 52 41, 54 39, 55 37'/></g><g fill='%23C9A66B' opacity='.55'><circle cx='40' cy='18' r='.9'/><circle cx='10' cy='44' r='.9'/></g></svg>");
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+}
+
+body {
+  overflow: hidden;
+  font-family: var(--font-serif);
+  color: var(--ink);
+  background:
+    radial-gradient(60vmax 50vmax at 10% 10%, rgba(237, 204, 163, .55), transparent 70%),
+    radial-gradient(50vmax 45vmax at 90% 85%, rgba(179, 200, 185, .55), transparent 70%),
+    radial-gradient(40vmax 40vmax at 85% 15%, rgba(221, 161, 127, .25), transparent 70%),
+    var(--paper-2);
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* ------------------------------------------------------------------ */
+/* Stage: full screen on phones, phone-shaped column on larger screens */
+/* ------------------------------------------------------------------ */
+.stage {
+  position: relative;
+  width: var(--stage-w);
+  height: 100vh;
+  height: 100dvh;
+  margin: 0 auto;
+  overflow: hidden;
+  container-type: size;
+  perspective: 160cqh;
+  background: var(--paper);
+  box-shadow: 0 0 60px rgba(120, 95, 75, .18);
+}
+
+/* Everything that tilts together (envelope + card) */
+.scene {
+  position: absolute;
+  inset: 0;
+  perspective: 110cqh;
+  perspective-origin: 50% 38%;
+  transform: scale(1.04);
+  transform-origin: 50% 50%;
+  will-change: transform;
+}
+
+.scene__glare {
+  position: absolute;
+  left: -50%;
+  top: -50%;
+  width: 200%;
+  height: 200%;
+  z-index: 8;
+  background: radial-gradient(36% 27% at 50% 40%, rgba(255, 255, 255, .2), rgba(255, 255, 255, 0) 70%);
+  pointer-events: none;
+  will-change: transform;
+}
+
+@media (max-width: 560px) {
+  :root {
+    --stage-w: 100vw;
+  }
+
+  .stage {
+    width: 100vw;
+    box-shadow: none;
+  }
+}
+
+.env-back,
+.card__paper {
+  background-blend-mode: multiply, multiply, normal;
+}
+
+.env-pocket__paper,
+.flap-face--front .flap-face__paper {
+  background-blend-mode: multiply, multiply, normal, normal;
+  background-size: auto, auto, 42cqw 42cqw, auto;
+}
+
+/* ------------------------------------------------------------------ */
+/* Envelope                                                            */
+/* ------------------------------------------------------------------ */
+.env-back {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  transform-origin: 50% 100%;
+  background-color: #F5E6D6;
+  background-image: var(--tex-liner), var(--tex-grain), linear-gradient(#F1DFCC, #F7EADD);
+}
+
+.env-back__shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, rgba(110, 85, 65, .3), rgba(110, 85, 65, .06) 45%, transparent 70%);
+}
+
+.env-pocket {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  will-change: transform;
+  transform-origin: 50% 100%;
+}
+
+/* Soft shadow the pocket edge casts upward onto the card (stepped strips, no filter) */
+.env-pocket__shadow {
+  position: absolute;
+  left: 0;
+  top: -1.6cqh;
+  width: 100%;
+  height: 52cqh;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.env-pocket__paper {
+  position: absolute;
+  inset: 0;
+  clip-path: polygon(0 0, 50% 50%, 100% 0, 100% 100%, 0 100%);
+  background-color: var(--paper-2);
+  background-image: var(--tex-emboss), var(--tex-grain), var(--tex-floral),
+    radial-gradient(120% 70% at 50% 100%, #F7EEE6, #EFE2D6);
+}
+
+.env-pocket__seams {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.env-pocket__seams .seam-fill {
+  fill: rgba(255, 252, 248, .38);
+}
+
+.env-pocket__seams polyline {
+  fill: none;
+  vector-effect: non-scaling-stroke;
+}
+
+.seam-dark {
+  stroke: rgba(130, 100, 78, .22);
+  stroke-width: 1.2;
+}
+
+.seam-light {
+  stroke: rgba(255, 255, 255, .7);
+  stroke-width: 1;
+}
+
+.seam-mouth {
+  stroke: rgba(130, 100, 78, .28);
+  stroke-width: 1.4;
+}
+
+/* Watercolor flower clusters on the envelope */
+/* Pre-rendered flower clusters */
+.env-orn,
+.card__orn,
+.arch__orn,
+.sec__orn {
+  display: block;
+  max-width: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-user-drag: none;
+}
+
+.env-orn {
+  position: absolute;
+  width: 66cqw;
+  height: 66cqw;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.env-orn--tl {
+  top: 0;
+  left: 0;
+  width: 58cqw;
+  height: 58cqw;
+  opacity: .9;
+}
+
+.env-orn--br {
+  right: 0;
+  bottom: 0;
+  transform: rotate(180deg);
+}
+
+.env-orn--bl {
+  left: 0;
+  bottom: 0;
+  width: 44cqw;
+  height: 44cqw;
+  transform: scaleY(-1);
+  opacity: .85;
+}
+
+/* Names sit either side of the vertical ribbon */
+.env-names {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 69.5cqh;
+  display: grid;
+  grid-template-columns: 1fr 22cqw 1fr;
+  margin: 0;
+  font-family: var(--font-script);
+  font-size: 8.4cqw;
+  line-height: 1;
+  color: var(--sage-deep);
+  text-align: center;
+}
+
+.env-names span:last-child {
+  grid-column: 3;
+}
+
+/* Small cream label resting on the ribbon */
+.env-hint {
+  position: absolute;
+  left: 50%;
+  bottom: 7cqh;
+  z-index: 7;
+  margin: 0;
+  padding: 1.4cqw 3.6cqw;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  font-size: 2.7cqw;
+  font-weight: 600;
+  letter-spacing: .3em;
+  text-transform: uppercase;
+  color: var(--ink);
+  background: rgba(248, 239, 232, .92);
+  border: 1px solid rgba(201, 166, 107, .55);
+  border-radius: 999px;
+  box-shadow: 0 .3cqh 1cqh rgba(90, 65, 45, .14);
+  pointer-events: none;
+  animation: hint 2.4s ease-in-out infinite;
+}
+
+@keyframes hint {
+  0%, 100% { opacity: .6; }
+  50% { opacity: 1; }
+}
+
+.env-flap-shadow {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 54cqh;
+  z-index: 4;
+  transform-origin: 50% 0;
+  pointer-events: none;
+}
+
+.env-flap-shadow svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.env-flap {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 54cqh;
+  z-index: 5;
+  transform-origin: 50% 0;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.flap-seg {
+  position: absolute;
+  transform-style: preserve-3d;
+  transform-origin: 50% 0;
+}
+
+.flap-seg--top {
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 50%;
+}
+
+/* Lower half hinges on the top half's bottom edge so the paper can curl */
+.flap-seg--tip {
+  top: calc(50% - 1px);
+  left: 25%;
+  width: 50%;
+  height: calc(50% + 1px);
+  will-change: transform;
+}
+
+.flap-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.flap-face--back {
+  transform: rotateX(180deg);
+}
+
+.flap-face__paper {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.flap-seg--top .flap-face__paper {
+  clip-path: polygon(0 0, 100% 0, 75% 100%, 25% 100%);
+}
+
+.flap-seg--tip .flap-face__paper {
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+}
+
+.flap-face--front .flap-face__paper {
+  background-color: var(--sage);
+  background-image: var(--tex-emboss), var(--tex-grain), var(--tex-floral-flap),
+    linear-gradient(to bottom, #BCD0C1, #A9C0AF);
+  background-size: auto, auto, 42cqw 42cqw, 100cqw 54cqh;
+}
+
+.flap-face--back .flap-face__paper {
+  background-color: #F5E6D6;
+  background-image: var(--tex-liner), var(--tex-grain);
+}
+
+/* Keep textures continuous across the hinge */
+.flap-seg--tip .flap-face__paper {
+  background-position: -25cqw -27cqh;
+}
+
+.flap-face--back .flap-face__paper {
+  transform: scaleY(-1);
+}
+
+.flap-face__lines {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.flap-face__lines path {
+  fill: none;
+  vector-effect: non-scaling-stroke;
+}
+
+.flap-gold {
+  stroke: var(--gold);
+  stroke-width: 1.2;
+  opacity: .9;
+}
+
+/* Bright cut edge of the paper */
+.flap-edge {
+  stroke: rgba(255, 255, 255, .75);
+  stroke-width: 2.5;
+}
+
+.flap-face__light,
+.flap-face__shade {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+}
+
+.flap-face__light {
+  background: linear-gradient(to bottom, rgba(255, 255, 255, 0), rgba(255, 255, 255, .22));
+}
+
+.flap-face__shade {
+  background: linear-gradient(to bottom, rgba(40, 50, 40, .08), rgba(40, 50, 40, .5));
+}
+
+.flap-seg--tip .flap-face__light,
+.flap-seg--tip .flap-face__shade {
+  background-size: 100% 200%;
+  background-position: 0 100%;
+}
+
+/* ------------------------------------------------------------------ */
+/* Ribbon + bow                                                        */
+/* ------------------------------------------------------------------ */
+.ribbon {
+  --band-w: 15cqw;
+  position: absolute;
+  left: 50%;
+  top: 54cqh;
+  width: 0;
+  height: 0;
+  z-index: 6;
+  pointer-events: none;
+}
+
+.band {
+  position: absolute;
+  left: calc(var(--band-w) / -2);
+  width: var(--band-w);
+  height: 140cqh;
+  will-change: transform, opacity;
+}
+
+.band--top {
+  bottom: 0;
+}
+
+.band--bottom {
+  top: 0;
+}
+
+/* Canvas is wider than the band so frayed fibres and the baked-in shadow fit */
+.band__canvas {
+  position: absolute;
+  top: 0;
+  left: -12px;
+  width: calc(100% + 24px);
+  height: 100%;
+}
+
+/* Bow layer: full-stage canvases so a pulled tail can travel off-screen */
+.bow {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  pointer-events: none;
+  transform-origin: 50% 54%;
+  animation: breathe 3.2s ease-in-out infinite;
+}
+
+.bow canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.bow__shadow {
+  opacity: .24;
+}
+
+.bow__canvas {
+  will-change: contents;
+}
+
+@keyframes breathe {
+  0%, 100% { scale: 1; }
+  50% { scale: 1.015; }
+}
+
+/* Full-screen tap target while closed */
+.env-hit {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.env-hit:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: -6px;
+}
+
+/* ------------------------------------------------------------------ */
+/* Invitation card                                                     */
+/* ------------------------------------------------------------------ */
+.card {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  border-radius: 2.4cqw;
+  transform: translateY(18cqh) scale(.84);
+  transform-origin: 50% 60%;
+  box-shadow: 0 2.5cqh 5cqh rgba(90, 65, 45, .24);
+  will-change: transform;
+}
+
+.card__paper {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background-color: var(--paper);
+  background-image: var(--tex-emboss), var(--tex-grain),
+    radial-gradient(140% 90% at 50% 45%, #FBF5EF, #F3E7DD);
+}
+
+.card__orn {
+  position: absolute;
+  width: 74cqw;
+  height: 74cqw;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.card__orn--tl {
+  top: 0;
+  left: 0;
+  border-top-left-radius: 2.4cqw;
+}
+
+.card__orn--br {
+  right: 0;
+  bottom: 0;
+  border-top-left-radius: 2.4cqw;
+  transform: rotate(180deg);
+}
+
+.card__frame {
+  position: absolute;
+  inset: 3.6cqw;
+  border: 1px solid rgba(201, 166, 107, .7);
+  border-radius: 1.2cqw;
+  pointer-events: none;
+}
+
+.card__content {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 0 12cqw;
+  text-align: center;
+}
+
+.card__sprig {
+  width: 8cqw;
+  height: 9.6cqw;
+  margin-bottom: 3cqh;
+}
+
+.card__eyebrow,
+.card__line,
+.card__save {
+  margin: 0;
+  font-size: 3.1cqw;
+  font-weight: 600;
+  letter-spacing: .2em;
+  line-height: 1.9;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.card__names {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 3.2cqh 0 3cqh;
+  font-weight: 400;
+}
+
+.card__name {
+  font-family: var(--font-script);
+  font-size: 15cqw;
+  line-height: 1.05;
+  color: var(--ink);
+}
+
+.card__and {
+  display: flex;
+  align-items: center;
+  gap: 3cqw;
+  margin: .4cqh 0 .8cqh;
+  font-family: var(--font-script);
+  font-size: 8cqw;
+  line-height: 1;
+  color: var(--gold);
+}
+
+.card__and i {
+  display: block;
+  width: 13cqw;
+  height: 1px;
+  background: linear-gradient(to right, transparent, var(--gold));
+}
+
+.card__and i:last-child {
+  background: linear-gradient(to left, transparent, var(--gold));
+}
+
+.card__divider {
+  position: relative;
+  display: block;
+  width: 36cqw;
+  height: 1px;
+  margin: 3.4cqh 0 2.6cqh;
+  background: linear-gradient(to right, transparent, var(--gold) 30%, var(--gold) 70%, transparent);
+}
+
+.card__divider::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 1.6cqw;
+  height: 1.6cqw;
+  background: var(--gold);
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+
+.card__save {
+  letter-spacing: .2em;
+  color: var(--ink);
+}
+
+.card__soon {
+  margin: .6cqh 0 0;
+  font-style: italic;
+  font-size: 4.4cqw;
+  color: var(--ink-soft);
+}
+
+.card__scroll {
+  position: absolute;
+  left: 50%;
+  bottom: 5.5cqh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.2cqh;
+  transform: translateX(-50%);
+  font-size: 2.6cqw;
+  font-weight: 600;
+  letter-spacing: .4em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.card__scroll i {
+  position: relative;
+  display: block;
+  width: 1px;
+  height: 5.5cqh;
+  overflow: hidden;
+  background: rgba(201, 166, 107, .3);
+}
+
+.card__scroll i::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: -50%;
+  width: 100%;
+  height: 50%;
+  background: var(--gold);
+  animation: scroll-cue 2.2s cubic-bezier(.65, 0, .35, 1) infinite;
+}
+
+@keyframes scroll-cue {
+  to { transform: translateY(300%); }
+}
+
+[data-reveal] {
+  opacity: 0;
+}
+
+/* ------------------------------------------------------------------ */
+/* Final (opened) state                                                */
+/* ------------------------------------------------------------------ */
+.stage.is-open .env-back,
+.stage.is-open .env-pocket,
+.stage.is-open .env-flap,
+.stage.is-open .env-flap-shadow,
+.stage.is-open .ribbon,
+.stage.is-open .bow,
+.stage.is-open .env-hint,
+.stage.is-open .scene__glare,
+.stage.is-open .env-hit {
+  display: none;
+}
+
+.stage.is-open .scene,
+.stage.is-open .card {
+  transform: none;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.stage.is-open [data-reveal] {
+  opacity: 1;
+}
+
+/* After opening, the stage becomes the scrolling page */
+.stage.is-open {
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.stage.is-open::-webkit-scrollbar {
+  display: none;
+}
+
+.stage.is-open .page {
+  visibility: visible;
+}
+
+.stage.is-open .card__scroll {
+  opacity: 1;
+  transition: opacity 1s ease 1.2s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bow,
+  .env-hint {
+    animation: none;
+  }
+}
