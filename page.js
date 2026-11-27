@@ -3,7 +3,7 @@
  * falling petals, confetti and background music.
  * ================================================================== */
 
-/* ▸▸ Edit the wedding details here ------------------------------- */
+/* ▸▸  Edit the wedding details here ------------------------------- */
 const CONFIG = {
   couple: 'Mohamed & Hana',
   // Ceremony start, Egypt time (UTC+2 in January)
