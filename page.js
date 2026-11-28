@@ -7,7 +7,7 @@
 const CONFIG = {
   couple: 'Mohamed & Hana',
   // Ceremony start, Egypt time (UTC+2 in January)
-  date: '2027-01-01T17:00:00+02:00',
+  date: '2027-01-01T16:00:00+02:00',
   durationHours: 6,
   timeZone: 'Africa/Cairo',
   venue: 'Plein Air',
